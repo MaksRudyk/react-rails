@@ -7,7 +7,6 @@ import { Navbar } from "./Navbar";
 const Home = (props) => {
   return (
     <>
-      <Navbar />
       <Hero />
     </>
   );

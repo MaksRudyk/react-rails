@@ -15,10 +15,15 @@
     <%= stylesheet_pack_tag 'home-bundle' %>
   </head>
 
-  <body>
-    <main class="w-full rounded-md bg-neutral-950 relative flex flex-col antialiased">
-      <%= yield %>
-      <%= react_component("BackgroundBeams") %>
-    </main>
+  <body class="bg-neutral-950">
+
+    <div class="relative z-10 min-h-lvh">
+      <main class="w-full">
+        <%= react_component("Navbar", props: { currentPage: current_nav_page }) %>
+        <%= yield %>
+      </main>
+    </div>
+
+      <%= react_component("BackgroundBeams", html_options: { class: "fixed inset-0 w-full h-full" }) %>
   </body>
 </html>
