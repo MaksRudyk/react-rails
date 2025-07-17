@@ -1,20 +1,10 @@
 import React from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
 
-export const Navbar = ({ currentPage = "dashboard" }) => {
-  // Helper function to determine if a nav item is active
-  const isActive = (page) => currentPage === page;
+export const Navbar = ({ isSignedIn }) => {
+  const location = useLocation();
 
-  // Active and inactive classes
-  const activeClasses =
-    "rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white";
-  const inactiveClasses =
-    "rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white";
-
-  // Active and inactive classes for mobile
-  const activeMobileClasses =
-    "block rounded-md bg-gray-900 px-3 py-2 text-base font-medium text-white";
-  const inactiveMobileClasses =
-    "block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white";
+  const isActive = (path) => location.pathname === path;
 
   return (
     <nav className="fixed top-0 w-full z-20 bg-black/30 backdrop-blur-sm border-b-2 border-gray-900">
@@ -60,44 +50,20 @@ export const Navbar = ({ currentPage = "dashboard" }) => {
           </div>
           <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
             <div className="flex shrink-0 items-center">
-              <img
-                className="h-8 w-auto"
-                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
-                alt="Your Company"
-              />
+              <Link to="/">
+                <img
+                  className="h-8 w-auto"
+                  src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                  alt="Your Company"
+                />
+              </Link>
             </div>
-            <div className="hidden sm:ml-6 sm:block">
+            <div className="hidden sm:ml-6 sm:flex items-center">
               <div className="flex space-x-4">
-                <a
-                  href="/dashboard"
-                  className={
-                    isActive("dashboard") ? activeClasses : inactiveClasses
-                  }
-                  aria-current={isActive("dashboard") ? "page" : undefined}>
-                  Dashboard
-                </a>
-                <a
-                  href="/team"
-                  className={isActive("team") ? activeClasses : inactiveClasses}
-                  aria-current={isActive("team") ? "page" : undefined}>
-                  Team
-                </a>
-                <a
-                  href="/projects"
-                  className={
-                    isActive("projects") ? activeClasses : inactiveClasses
-                  }
-                  aria-current={isActive("projects") ? "page" : undefined}>
-                  Projects
-                </a>
-                <a
-                  href="/calendar"
-                  className={
-                    isActive("calendar") ? activeClasses : inactiveClasses
-                  }
-                  aria-current={isActive("calendar") ? "page" : undefined}>
-                  Calendar
-                </a>
+                <NavLink to="/dashboard">Dashboard</NavLink>
+                <NavLink to="/team">Team</NavLink>
+                <NavLink to="/projects">Projects</NavLink>
+                <NavLink to="/calendar">Calendar</NavLink>
               </div>
             </div>
           </div>
@@ -147,40 +113,10 @@ export const Navbar = ({ currentPage = "dashboard" }) => {
 
       <div className="sm:hidden" id="mobile-menu">
         <div className="space-y-1 px-2 pt-2 pb-3">
-          <a
-            href="/dashboard"
-            className={
-              isActive("dashboard")
-                ? activeMobileClasses
-                : inactiveMobileClasses
-            }
-            aria-current={isActive("dashboard") ? "page" : undefined}>
-            Dashboard
-          </a>
-          <a
-            href="/team"
-            className={
-              isActive("team") ? activeMobileClasses : inactiveMobileClasses
-            }
-            aria-current={isActive("team") ? "page" : undefined}>
-            Team
-          </a>
-          <a
-            href="/projects"
-            className={
-              isActive("projects") ? activeMobileClasses : inactiveMobileClasses
-            }
-            aria-current={isActive("projects") ? "page" : undefined}>
-            Projects
-          </a>
-          <a
-            href="/calendar"
-            className={
-              isActive("calendar") ? activeMobileClasses : inactiveMobileClasses
-            }
-            aria-current={isActive("calendar") ? "page" : undefined}>
-            Calendar
-          </a>
+          <NavLink to="/dashboard">Dashboard</NavLink>
+          <NavLink to="/team">Team</NavLink>
+          <NavLink to="/projects">Projects</NavLink>
+          <NavLink to="/calendar">Calendar</NavLink>
         </div>
       </div>
     </nav>

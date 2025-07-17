@@ -1,1 +1,1 @@
-<%= react_component("Home", props: @home_props, html_options: { class: "w-full" }) %>
+<%= react_component("App", props: { isSignedIn: user_signed_in? }, html_options: { class: "w-full" }) %>

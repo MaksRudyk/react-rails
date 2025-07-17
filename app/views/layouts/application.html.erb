@@ -11,19 +11,16 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%= csrf_meta_tags %>
-    <%= javascript_pack_tag 'home-bundle' %>
-    <%= stylesheet_pack_tag 'home-bundle' %>
+    <%= javascript_pack_tag "home-bundle", "auth-bundle" %>
+    <%= stylesheet_pack_tag "home-bundle" %>
   </head>
 
   <body class="bg-neutral-950">
 
-    <div class="relative z-10 min-h-lvh">
-      <main class="w-full">
-        <%= react_component("Navbar", props: { currentPage: current_nav_page }) %>
-        <%= yield %>
-      </main>
-    </div>
+    <main class="w-full relative z-10">
+      <%= yield %>
+    </main>
 
-      <%= react_component("BackgroundBeams", html_options: { class: "fixed inset-0 w-full h-full" }) %>
+    <%= react_component("BackgroundBeams", html_options: { class: "fixed inset-0 w-full h-full" }) %>
   </body>
 </html>

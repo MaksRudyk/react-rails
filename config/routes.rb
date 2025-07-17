@@ -1,11 +1,21 @@
 Rails.application.routes.draw do
+  # API routes for JSON responses (Postman, mobile apps)
+  devise_for :users, path: "api", path_names: {
+    sign_in: "login",
+    sign_out: "logout",
+    registration: "signup"
+  },
+  controllers: {
+    sessions: "users/sessions",
+    registrations: "users/registrations"
+  }
+
   root "home#index"
 
-  # Navigation routes
-  get "dashboard" => "home#dashboard"
-  get "team" => "home#team"
-  get "projects" => "home#projects"
-  get "calendar" => "home#calendar"
+  # Catch-all route for React Router (must be last)
+  get "*path", to: "home#index", constraints: lambda { |req|
+    !req.xhr? && req.format.html?
+  }
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
