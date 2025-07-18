@@ -1,5 +1,12 @@
+@layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 @import "./components/navbar.css";
+@import "./components/base.css";
+@import "./components/auth.css";
+
+@theme {
+  --breakpoint-xs: 30rem;
+}
 
 html {
   scrollbar-gutter: stable;

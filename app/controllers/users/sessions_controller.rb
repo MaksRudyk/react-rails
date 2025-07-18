@@ -5,6 +5,38 @@ class Users::SessionsController < Devise::SessionsController
 
   skip_before_action :verify_authenticity_token
 
+  def create
+    user = User.find_by(email: params[:user][:email])
+
+    if user && user.valid_password?(params[:user][:password])
+      sign_in(user)
+
+      token = JWT.encode({ user_id: user.id, exp: 24.hours.from_now.to_i }, Rails.application.secret_key_base)
+
+      response.set_cookie(:jwt_token, {
+        value: token,
+        httponly: true,
+        secure: false,
+        samesite: :lax,
+        path: "/",
+        expires: 24.hours.from_now
+      })
+
+      render json: {
+        status: {
+          code: 200, message: "Logged in successfully.",
+          data: { user: UserSerializer.new(current_user).serializable_hash[:data][:attributes] }
+        }
+      }, status: :ok
+    else
+      render json: {
+        status: {
+          code: 401, message: "Invalid email or password"
+        }
+      }, status: :unauthorized
+    end
+  end
+
   private
 
   def respond_with(current_user, _opts = {})
@@ -17,16 +49,32 @@ class Users::SessionsController < Devise::SessionsController
   end
 
   def respond_to_on_destroy
-    if request.headers["Authorization"].present?
-      jwt_payload = JWT.decode(request.headers["Authorization"].split(" ").last, Rails.application.credentials.devise_jwt_secret_key!).first
-      current_user = User.find(jwt_payload["sub"])
-    end
+    token = request.cookies["jwt_token"]
 
-    if current_user
-      render json: {
-        status: 200,
-        message: "Logged out successfully."
-      }, status: :ok
+    if token.present?
+      begin
+        jwt_payload = JWT.decode(token, Rails.application.secret_key_base).first
+        User.find(jwt_payload["user_id"])
+
+        response.set_cookie(:jwt_token, {
+          value: "",
+          httponly: true,
+          secure: false,
+          samesite: :lax,
+          path: "/",
+          expires: 1.day.ago
+        })
+
+        render json: {
+          status: 200,
+          message: "Logged out successfully."
+        }, status: :ok
+      rescue JWT::DecodeError, JWT::ExpiredSignature, ActiveRecord::RecordNotFound
+        render json: {
+          status: 401,
+          message: "Invalid session."
+        }, status: :unauthorized
+      end
     else
       render json: {
         status: 401,
@@ -34,27 +82,4 @@ class Users::SessionsController < Devise::SessionsController
       }, status: :unauthorized
     end
   end
-  # before_action :configure_sign_in_params, only: [:create]
-
-  # GET /resource/sign_in
-  # def new
-  #   super
-  # end
-
-  # POST /resource/sign_in
-  # def create
-  #   super
-  # end
-
-  # DELETE /resource/sign_out
-  # def destroy
-  #   super
-  # end
-
-  # protected
-
-  # If you have extra params to permit, append them to the sanitizer.
-  # def configure_sign_in_params
-  #   devise_parameter_sanitizer.permit(:sign_in, keys: [:attribute])
-  # end
 end

@@ -1,136 +1,124 @@
-import React, { useState } from "react";
+import React from "react";
 import PropTypes from "prop-types";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { Formik, Form, Field, ErrorMessage } from "formik";
+import * as Yup from "yup";
+import { useAuth } from "../contexts/AuthContext";
+import { Button } from "@material-tailwind/react";
 
-export const LoginForm = ({ sessionPath }) => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [errors, setErrors] = useState([]);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+// Validation schema
+const validationSchema = Yup.object({
+  email: Yup.string()
+    .email("Please enter a valid email address")
+    .required("Email is required"),
+  password: Yup.string()
+    .min(6, "Password must be at least 6 characters")
+    .required("Password is required"),
+});
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setErrors([]);
+export const LoginForm = () => {
+  const navigate = useNavigate();
+  const { login, loading, isSignedIn } = useAuth();
 
-    try {
-      const response = await fetch(sessionPath, {
-        method: "POST",
-        body: JSON.stringify({
-          user: {
-            email: email,
-            password: password,
-          },
-        }),
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-      });
+  if (isSignedIn) {
+    navigate("/");
 
-      if (response.ok) {
-        const data = await response.json();
-        // Store JWT token if needed
-        if (data.token) {
-          localStorage.setItem("authToken", data.token);
-        }
-        // Redirect on success
-        window.location.href = "/dashboard";
-      } else {
-        const data = await response.json();
-        setErrors(
-          data.status?.message
-            ? [data.status.message]
-            : ["Invalid email or password"]
-        );
-      }
-    } catch (error) {
-      setErrors(["An error occurred. Please try again."]);
-    } finally {
-      setIsSubmitting(false);
+    return null;
+  }
+
+  const initialValues = {
+    email: "",
+    password: "",
+  };
+
+  const handleSubmit = async (values, { setSubmitting, setStatus }) => {
+    setStatus(null);
+
+    const result = await login(values.email, values.password);
+
+    if (result.success) {
+      navigate("/dashboard");
+    } else {
+      setStatus(result.error);
     }
+
+    setSubmitting(false);
   };
 
   return (
-    <div className="max-w-md w-full space-y-8">
-      <div>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-          Log in to your account
-        </h2>
-      </div>
-      <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-        {errors.length > 0 && (
-          <div className="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded">
-            <ul className="list-disc list-inside">
-              {errors.map((error, index) => (
-                <li key={index}>{error}</li>
-              ))}
-            </ul>
-          </div>
+    <div className="auth-container">
+      <h1 className="h1">Log in to your account</h1>
+      <Formik
+        initialValues={initialValues}
+        validationSchema={validationSchema}
+        onSubmit={handleSubmit}>
+        {({ isSubmitting, status }) => (
+          <Form className="auth-form">
+            {status && (
+              <div className="auth-errors">
+                <ul>
+                  <li>{status}</li>
+                </ul>
+              </div>
+            )}
+
+            <div className="auth-fields">
+              <div>
+                <label htmlFor="email" className="auth-field-label">
+                  Email address
+                </label>
+                <Field
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  className="auth-input-top"
+                  placeholder="Email address"
+                  autoFocus
+                />
+                <ErrorMessage
+                  name="email"
+                  component="div"
+                  className="auth-field-error"
+                />
+              </div>
+              <div>
+                <label htmlFor="password" className="auth-field-label">
+                  Password
+                </label>
+                <Field
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  className="auth-input-bottom"
+                  placeholder="Password"
+                />
+                <ErrorMessage
+                  name="password"
+                  component="div"
+                  className="auth-field-error"
+                />
+              </div>
+            </div>
+
+            <div>
+              <Button
+                className="auth-submit-button"
+                type="submit"
+                loading={isSubmitting}>
+                {!isSubmitting && "Sign in"}
+              </Button>
+            </div>
+
+            <div className="auth-links">
+              <div className="auth-link">
+                <Link to="/signup">Don't have an account? Sign up</Link>
+              </div>
+            </div>
+          </Form>
         )}
-
-        <div className="rounded-md shadow-sm -space-y-px">
-          <div>
-            <label htmlFor="email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-              placeholder="Email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoFocus
-            />
-          </div>
-          <div>
-            <label htmlFor="password" className="sr-only">
-              Password
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <div>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed">
-            {isSubmitting ? "Signing in..." : "Sign in"}
-          </button>
-        </div>
-
-        <div className="text-center">
-          <div className="text-sm">
-            <Link
-              to="/signup"
-              className="font-medium text-indigo-600 hover:text-indigo-500">
-              Don't have an account? Sign up
-            </Link>
-          </div>
-          <div className="text-sm mt-2">
-            <a
-              href="/users/password/new"
-              className="font-medium text-indigo-600 hover:text-indigo-500">
-              Forgot your password?
-            </a>
-          </div>
-        </div>
-      </form>
+      </Formik>
     </div>
   );
 };

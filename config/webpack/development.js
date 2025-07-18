@@ -6,6 +6,26 @@ const { devServer, inliningCss } = require("shakapacker");
 const webpackConfig = require("./webpackConfig");
 
 const developmentEnvOnly = (clientWebpackConfig, _serverWebpackConfig) => {
+  clientWebpackConfig.devServer = {
+    ...clientWebpackConfig.devServer,
+    client: {
+      ...clientWebpackConfig.devServer?.client,
+      overlay: {
+        ...clientWebpackConfig.devServer?.client?.overlay,
+        runtimeErrors: (error) => {
+          if (
+            error?.message ===
+            "ResizeObserver loop completed with undelivered notifications."
+          ) {
+            // console.error(error);
+            return false;
+          }
+          return true;
+        },
+      },
+    },
+  };
+
   // plugins
   if (inliningCss) {
     // Note, when this is run, we're building the server and client bundles in separate processes.

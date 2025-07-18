@@ -10,6 +10,11 @@ Rails.application.routes.draw do
     registrations: "users/registrations"
   }
 
+  # Auth status endpoint
+  namespace :api do
+    get "auth/status", to: "auth#status"
+  end
+
   root "home#index"
 
   # Catch-all route for React Router (must be last)

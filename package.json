@@ -3,6 +3,10 @@
   "name": "app",
   "private": true,
   "version": "0.1.0",
+  "overrides": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
   "babel": {
     "presets": [
       "./node_modules/shakapacker/package/babel/preset.js"
@@ -19,10 +23,12 @@
     "@babel/runtime": "^7.27.6",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@mui/material": "^7.2.0",
+    "@heroicons/react": "^2.2.0",
+    "@material-tailwind/react": "^2.1.10",
     "@radix-ui/react-dropdown-menu": "^2.1.15",
     "@types/babel__core": "^7.20.5",
     "@types/webpack": "^5.28.5",
+    "axios": "^1.10.0",
     "babel-loader": "^8.4.1",
     "babel-plugin-macros": "^3.1.0",
     "babel-plugin-transform-react-remove-prop-types": "^0.4.24",
@@ -30,6 +36,7 @@
     "compression-webpack-plugin": "^9.2.0",
     "css-loader": "^7.1.2",
     "css-minimizer-webpack-plugin": "^7.0.2",
+    "formik": "^2.4.6",
     "lucide-react": "^0.525.0",
     "mini-css-extract-plugin": "^2.9.2",
     "motion": "^12.23.5",
@@ -45,7 +52,8 @@
     "webpack": "^5.100.1",
     "webpack-assets-manifest": "^5.2.1",
     "webpack-cli": "^4.10.0",
-    "webpack-merge": "^5.10.0"
+    "webpack-merge": "^5.10.0",
+    "yup": "^1.6.1"
   },
   "devDependencies": {
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.1",

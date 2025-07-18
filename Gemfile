@@ -67,3 +67,7 @@ gem "devise", "~> 4.9"
 gem "devise-jwt"
 
 gem "jsonapi-serializer"
+
+gem "pry-remote", "~> 0.1.8"
+
+gem "pry", "~> 0.15.2"

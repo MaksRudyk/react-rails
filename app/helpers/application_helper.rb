@@ -1,4 +1,6 @@
 module ApplicationHelper
+  include JwtAuth
+
   def current_nav_page
     case request.path
     when root_path, dashboard_path

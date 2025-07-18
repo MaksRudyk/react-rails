@@ -1,7 +1,14 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { Hero } from "./Hero";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import { ThemeProvider } from "@material-tailwind/react";
+import { AuthProvider, useAuth } from "./contexts/AuthContext";
+import { Hero } from "./pages/Hero";
 import { Navbar } from "./Navbar";
 import { Dashboard } from "./pages/Dashboard";
 import { Team } from "./pages/Team";
@@ -9,30 +16,34 @@ import { Projects } from "./pages/Projects";
 import { Calendar } from "./pages/Calendar";
 import { Login } from "./pages/Login";
 import { Signup } from "./pages/Signup";
+import { PageNotFound } from "./PageNotFound";
 
-const App = ({ isSignedIn }) => {
+const App = ({ signedIn }) => {
   return (
-    <Router>
-      <Navbar isSignedIn={isSignedIn} />
-      <div className="pt-16">
-        {" "}
-        {/* Add padding-top to account for fixed navbar */}
-        <Routes>
-          <Route path="/" element={<Hero />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/team" element={<Team />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/calendar" element={<Calendar />} />
-        </Routes>
-      </div>
-    </Router>
+    <ThemeProvider>
+      <AuthProvider initialSignedIn={signedIn}>
+        <Router>
+          <Navbar />
+          <div className="flex flex-col justify-center items-center mx-auto z-10 relative mt-25 pt-12">
+            <Routes>
+              <Route path="/" element={<Hero />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/team" element={<Team />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/calendar" element={<Calendar />} />
+              <Route path="*" element={<PageNotFound />} />
+            </Routes>
+          </div>
+        </Router>
+      </AuthProvider>
+    </ThemeProvider>
   );
 };
 
 App.propTypes = {
-  isSignedIn: PropTypes.bool.isRequired,
+  signedIn: PropTypes.bool.isRequired,
 };
 
 export default App;

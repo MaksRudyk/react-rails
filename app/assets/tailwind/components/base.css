@@ -1,0 +1,13 @@
+@layer components {
+  .h1 {
+    @apply text-lg md:text-7xl pb-3 bg-clip-text text-transparent bg-gradient-to-b from-neutral-200 to-neutral-600  text-center font-sans font-bold;
+  }
+
+  .h2 {
+    @apply text-lg md:text-5xl pb-3 bg-clip-text text-transparent bg-gradient-to-b from-neutral-200 to-neutral-600  text-center font-sans font-bold;
+  }
+
+  .content-text {
+    @apply text-neutral-400 text-sm;
+  }
+}

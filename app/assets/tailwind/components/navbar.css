@@ -1,4 +1,5 @@
 @layer components {
+  /* Navigation link styles */
   nav .active {
     @apply rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white;
   }
@@ -13,5 +14,143 @@
 
   nav #mobile-menu a {
     @apply block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white;
+  }
+
+  nav #mobile-menu.open {
+    @apply block;
+    animation: slideDown 0.3s ease-out;
+    transform: translateY(0);
+    opacity: 1;
+  }
+  nav #mobile-menu.closed {
+    @apply hidden;
+    animation: slideUp 0.3s ease-in;
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+
+  /* Main navbar container */
+  .navbar-container {
+    @apply fixed top-0 w-full z-20 bg-black/30 backdrop-blur-sm border-b-2 border-gray-900;
+  }
+
+  .navbar-inner {
+    @apply mx-auto max-w-7xl px-2 sm:px-6 lg:px-8;
+  }
+
+  .navbar-content {
+    @apply relative flex h-16 items-center justify-between;
+  }
+
+  /* Mobile menu button */
+  .mobile-menu-container {
+    @apply absolute inset-y-0 left-0 flex items-center sm:hidden;
+  }
+
+  .mobile-menu-button {
+    @apply relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:ring-2 focus:ring-white focus:outline-hidden focus:ring-inset;
+  }
+
+  .mobile-menu-icon {
+    @apply block size-6;
+  }
+
+  .mobile-menu-icon-hidden {
+    @apply hidden size-6;
+  }
+
+  /* Logo and navigation area */
+  .navbar-main {
+    @apply flex flex-1 items-center justify-center sm:items-stretch sm:justify-start;
+  }
+
+  .navbar-logo {
+    @apply hidden shrink-0 items-center xs:flex;
+  }
+
+  .navbar-logo img {
+    @apply h-8 w-auto;
+  }
+
+  .navbar-nav {
+    @apply hidden sm:ml-6 sm:flex items-center;
+  }
+
+  .navbar-nav-links {
+    @apply flex space-x-4;
+  }
+
+  /* User menu area */
+  .user-menu-container {
+    @apply absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0;
+  }
+
+  .notification-button {
+    @apply relative rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden;
+  }
+
+  .notification-icon {
+    @apply size-6;
+  }
+
+  .user-menu-dropdown {
+    @apply ml-3 h-fit;
+  }
+
+  .user-menu-button {
+    @apply relative flex rounded-full bg-gray-800 text-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800;
+  }
+
+  .user-avatar {
+    @apply size-8 rounded-full;
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    @apply sm:hidden;
+    transition: all 0.3s ease-in-out;
+    transform-origin: top;
+    overflow: hidden;
+  }
+
+  .mobile-menu-content {
+    @apply space-y-1 px-2 pt-2 pb-3;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  /* Utility classes */
+  .sr-only {
+    @apply sr-only;
+  }
+
+  .absolute-inset {
+    @apply absolute -inset-0.5;
+  }
+
+  .absolute-inset-lg {
+    @apply absolute -inset-1.5;
+  }
+
+  /* Keyframe animations for mobile menu */
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scaleY(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-10px) scaleY(0.95);
+    }
   }
 }

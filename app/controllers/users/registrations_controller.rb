@@ -5,6 +5,43 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   skip_before_action :verify_authenticity_token
 
+  def create
+    build_resource(sign_up_params)
+
+    if resource.save
+      # Sign in the user
+      sign_in(resource)
+
+      # Create JWT token and set cookie (same as sessions controller)
+      token = JWT.encode({ user_id: resource.id, exp: 24.hours.from_now.to_i }, Rails.application.secret_key_base)
+
+      response.set_cookie(:jwt_token, {
+        value: token,
+        httponly: true,
+        secure: false, # Allow HTTP in development
+        samesite: :lax, # More permissive than :strict
+        path: "/", # Ensure cookie is available site-wide
+        expires: 24.hours.from_now
+      })
+
+      render json: {
+        status: {
+          code: 200,
+          message: "Signed up and logged in successfully."
+        },
+        data: {
+          user: UserSerializer.new(resource).serializable_hash[:data][:attributes]
+        }
+      }, status: :ok
+    else
+      render json: {
+        status: {
+          message: "User couldn't be created successfully. #{resource.errors.full_messages.to_sentence}"
+        }
+      }, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def respond_with(current_user, _opts = {})

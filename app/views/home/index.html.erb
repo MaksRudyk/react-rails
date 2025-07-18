@@ -1,1 +1,1 @@
-<%= react_component("App", props: { isSignedIn: user_signed_in? }, html_options: { class: "w-full" }) %>
+<%= react_component("App", props: { signedIn: jwt_authenticated? }, html_options: { class: "w-full" }) %>
