@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import PropTypes from "prop-types";
 import { Link, useNavigate } from "react-router-dom";
 import { Formik, Form, Field, ErrorMessage } from "formik";
@@ -6,7 +6,6 @@ import * as Yup from "yup";
 import { useAuth } from "../contexts/AuthContext";
 import { Button } from "@material-tailwind/react";
 
-// Validation schema
 const validationSchema = Yup.object({
   email: Yup.string()
     .email("Please enter a valid email address")
@@ -20,9 +19,13 @@ export const LoginForm = () => {
   const navigate = useNavigate();
   const { login, loading, isSignedIn } = useAuth();
 
-  if (isSignedIn) {
-    navigate("/");
+  useEffect(() => {
+    if (isSignedIn) {
+      navigate("/");
+    }
+  }, [isSignedIn, navigate]);
 
+  if (isSignedIn) {
     return null;
   }
 

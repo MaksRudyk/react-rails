@@ -13,6 +13,8 @@ Rails.application.routes.draw do
   # Auth status endpoint
   namespace :api do
     get "auth/status", to: "auth#status"
+
+    resources :podcasts
   end
 
   root "home#index"

@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "./contexts/AuthContext";
 import Dropdown from "./ui/dropdown";
+import { UserIcon, Cog8ToothIcon, ArrowLeftEndOnRectangleIcon } from "@heroicons/react/24/outline";
 
 export const Navbar = () => {
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
   const { isSignedIn, logout, loading } = useAuth();
 
   const handleLogout = async () => {
@@ -29,20 +29,24 @@ export const Navbar = () => {
 
   const userDropdownItems = isSignedIn
     ? [
-        <Link to="/profile">Profile</Link>,
-        <Link to="/settings">Settings</Link>,
-        <Link onClick={handleLogout}>
-          {loading ? "Logging out..." : "Logout"}
-        </Link>,
+        { label: "Profile", onClick: () => navigate("/profile"), icon: <UserIcon /> },
+        { label: "Settings", onClick: () => navigate("/settings"), icon: <Cog8ToothIcon /> },
+        {
+          label: loading ? "Logging out..." : "Logout",
+          onClick: handleLogout, icon: <ArrowLeftEndOnRectangleIcon />
+        },
       ]
-    : [<Link to="/login">Login</Link>, <Link to="/signup">Signup</Link>];
+    : [
+        { label: "Login", onClick: () => navigate("/login") },
+        { label: "Signup", onClick: () => navigate("/signup") },
+      ];
 
   return (
     <>
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-10" onClick={handleOutsideClick} />
       )}
-      <nav className="navbar-container">
+      <nav className="navbar-container" id="navbar">
         <div className="navbar-inner">
           <div className="navbar-content">
             <div className="mobile-menu-container">
@@ -75,7 +79,10 @@ export const Navbar = () => {
             </div>
             <div className="user-menu-container">
               {isSignedIn ? (
-                <Dropdown className="p-0" items={userDropdownItems}>
+                <Dropdown
+                  className="p-0 rounded-full"
+                  items={userDropdownItems}
+                  onItemClick={(item) => item.onClick && item.onClick()}>
                   <img
                     className="user-avatar"
                     src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
@@ -94,10 +101,10 @@ export const Navbar = () => {
           </div>
         </div>
 
-        {(isMobileMenuOpen || isAnimating) && (
+        {(isMobileMenuOpen) && (
           <div
             className={`mobile-menu ${
-              isMobileMenuOpen && !isAnimating ? "open" : "closed"
+              isMobileMenuOpen ? "open" : "closed"
             }`}
             id="mobile-menu">
             <div className="mobile-menu-content">

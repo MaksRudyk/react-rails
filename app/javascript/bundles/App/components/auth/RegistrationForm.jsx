@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { Link, useNavigate } from "react-router-dom";
 import { Formik, Form, Field, ErrorMessage } from "formik";
@@ -23,9 +23,13 @@ export const RegistrationForm = ({ minimumPasswordLength = 6 }) => {
   const navigate = useNavigate();
   const { signup, loading, isSignedIn } = useAuth();
 
-  if (isSignedIn) {
-    navigate("/");
+  useEffect(() => {
+    if (isSignedIn) {
+      navigate("/");
+    }
+  }, [isSignedIn, navigate]);
 
+  if (isSignedIn) {
     return null;
   }
 

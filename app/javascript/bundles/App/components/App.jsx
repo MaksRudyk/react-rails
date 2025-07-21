@@ -17,6 +17,7 @@ import { Calendar } from "./pages/Calendar";
 import { Login } from "./pages/Login";
 import { Signup } from "./pages/Signup";
 import { PageNotFound } from "./PageNotFound";
+import { CreatePodcast } from "./pages/CreatePodcast";
 
 const App = ({ signedIn }) => {
   return (
@@ -33,6 +34,7 @@ const App = ({ signedIn }) => {
               <Route path="/team" element={<Team />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/calendar" element={<Calendar />} />
+              <Route path="/podcasts/new" element={<CreatePodcast />} />
               <Route path="*" element={<PageNotFound />} />
             </Routes>
           </div>

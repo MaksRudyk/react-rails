@@ -12,14 +12,15 @@
       "./node_modules/shakapacker/package/babel/preset.js"
     ]
   },
+  "scripts": {
+    "test": "jest --coverage"
+  },
   "browserslist": [
     "defaults"
   ],
   "dependencies": {
     "@babel/core": "^7.28.0",
     "@babel/plugin-transform-runtime": "^7.28.0",
-    "@babel/preset-env": "^7.28.0",
-    "@babel/preset-react": "^7.27.1",
     "@babel/runtime": "^7.27.6",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -56,10 +57,19 @@
     "yup": "^1.6.1"
   },
   "devDependencies": {
+    "@babel/preset-env": "^7.28.0",
+    "@babel/preset-react": "^7.27.1",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
+    "babel-jest": "^30.0.4",
+    "enzyme": "^3.11.0",
+    "jest": "^30.0.4",
+    "jest-environment-jsdom": "^30.0.4",
     "react-refresh": "^0.17.0",
+    "react-test-renderer": "^19.1.0",
     "webpack-dev-server": "^4.15.2"
   }
 }

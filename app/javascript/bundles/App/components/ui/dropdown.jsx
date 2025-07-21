@@ -6,24 +6,31 @@ import {
   MenuItem,
   Button,
 } from "@material-tailwind/react";
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
 export default function Dropdown({
   children,
   items,
   variant,
   size = "md",
-  color = "blue",
   className = "",
   disabled = false,
+  onItemClick,
 }) {
+  const [open, setOpen] = React.useState(false);
+
+  const handleItemClick = (item, index) => {
+    if (onItemClick) {
+      onItemClick(item, index);
+    }
+    setOpen(false);
+  };
+
   return (
-    <Menu placement="bottom-start">
+    <Menu open={open} handler={setOpen} placement="bottom-start">
       <MenuHandler>
         <Button
           variant={variant}
           size={size}
-          color={color}
           disabled={disabled}
           className={className}
           ripple={true}>
@@ -41,12 +48,20 @@ export default function Dropdown({
           items.map((item, index) => (
             <MenuItem
               key={index}
+              onClick={() => handleItemClick(item, index)}
               className="
                 flex items-center gap-2 rounded-md px-3 py-2
                 text-sm font-normal text-white focus:outline-none hover:bg-gray-900
-                transition-colors duration-200
+                transition-colors duration-200 cursor-pointer
               ">
-              {item}
+              {typeof item === "object" ? (
+                <>
+                  {item.icon && <span className="h-4 w-4">{item.icon}</span>}
+                  <span>{item.label}</span>
+                </>
+              ) : (
+                <span>{item}</span>
+              )}
             </MenuItem>
           ))
         ) : (

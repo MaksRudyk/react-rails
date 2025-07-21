@@ -95,7 +95,6 @@ export const AuthProvider = ({ children, initialSignedIn = false }) => {
     }
   };
 
-  // Signup function
   const signup = async (name, email, password) => {
     try {
       setLoading(true);
@@ -127,7 +126,6 @@ export const AuthProvider = ({ children, initialSignedIn = false }) => {
     }
   };
 
-  // Check auth status on mount
   useEffect(() => {
     checkAuthStatus();
   }, []);
