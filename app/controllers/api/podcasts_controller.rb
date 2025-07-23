@@ -1,5 +1,5 @@
 class Api::PodcastsController < ApiController
-  before_action :authenticate_user!, only: [:create, :update, :destroy]
+  before_action :authenticate_user!, only: [ :create, :update, :destroy ]
   def index
     @podcasts = collection
 
@@ -54,6 +54,6 @@ class Api::PodcastsController < ApiController
   end
 
   def podcast_params
-    params.require(:podcast).permit(:title, :description)
+    params.require(:podcast).permit(:title, :description, :audio_file)
   end
 end

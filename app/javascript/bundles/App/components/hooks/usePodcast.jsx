@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import axios from "axios";
 
 export const usePodcast = () => {
@@ -39,8 +39,17 @@ export const usePodcast = () => {
       setLoading(true);
       setError(null);
 
-      const response = await axios.post("/api/podcasts", {
-        podcast: podcastData,
+      const formData = new FormData();
+
+      formData.append("podcast[title]", podcastData.title);
+      formData.append("podcast[description]", podcastData.description);
+      formData.append("podcast[audio_file]", podcastData.audio_file);
+
+      const response = await axios.post("/api/podcasts", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+        withCredentials: true,
       });
 
       setPodcast(response.data);

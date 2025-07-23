@@ -5,7 +5,6 @@ import {
   Typography,
   Button,
   IconButton,
-  Alert,
 } from "@material-tailwind/react";
 import {
   PlayIcon,
@@ -16,14 +15,24 @@ import {
 import React, { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { usePodcast } from "../hooks/usePodcast";
+import { useAudio } from "../contexts/AudioContext";
+import AudioPlayer from "react-h5-audio-player";
+import "react-h5-audio-player/lib/styles.css";
 
 export const PodcastDetail = () => {
   const { id } = useParams();
   const { podcast, loading, error, fetchPodcast } = usePodcast();
+  const { playAudio } = useAudio();
 
   useEffect(() => {
     fetchPodcast(id);
   }, [id]);
+
+  const handlePlay = () => {
+    if (podcast && podcast.audio_file_url) {
+      playAudio(podcast.audio_file_url, podcast);
+    }
+  };
 
   return (
     <>
@@ -55,6 +64,7 @@ export const PodcastDetail = () => {
                     <Button
                       size="lg"
                       variant="gradient"
+                      onClick={handlePlay}
                       className="submit-button flex items-center gap-2 w-fit">
                       <PlayIcon className="w-5 h-5" />
                       Play

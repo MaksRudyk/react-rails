@@ -1,17 +1,17 @@
 import React from "react";
-import {
-  Card,
-  CardBody,
-  Typography,
-  Button,
-} from "@material-tailwind/react";
-import {
-  PlayIcon,
-  UserIcon,
-} from "@heroicons/react/24/outline";
+import { Card, CardBody, Typography, Button } from "@material-tailwind/react";
+import { PlayIcon, UserIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
+import { useAudio } from "../contexts/AudioContext";
 
 export const PodcastItem = ({ podcast }) => {
+  const { playAudio } = useAudio();
+
+  const handlePlay = () => {
+    if (podcast && podcast.audio_file_url) {
+      playAudio(podcast.audio_file_url, podcast);
+    }
+  };
   return (
     <Card className="bg-gray-900 border-gray-800 hover:shadow-xl transition-shadow">
       <CardBody className="p-6">
@@ -51,7 +51,9 @@ export const PodcastItem = ({ podcast }) => {
           <Button
             size="sm"
             variant="gradient"
-            className="flex items-center gap-2">
+            className="flex items-center gap-2"
+            onClick={handlePlay}
+            disabled={!podcast.audio_file_url}>
             <PlayIcon className="w-4 h-4" />
             Play
           </Button>
