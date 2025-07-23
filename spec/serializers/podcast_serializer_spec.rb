@@ -8,7 +8,7 @@ RSpec.describe PodcastSerializer, type: :serializer do
 
   describe "serialized attributes" do
     it "includes the expected attributes" do
-      expect(serialized_data.keys).to contain_exactly("id", "title", "description", "user")
+      expect(serialized_data.keys).to contain_exactly("id", "title", "description", "user", "audio_file_url")
     end
 
     it "serializes the id" do
