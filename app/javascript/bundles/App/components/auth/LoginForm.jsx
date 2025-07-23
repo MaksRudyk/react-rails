@@ -17,7 +17,7 @@ const validationSchema = Yup.object({
 
 export const LoginForm = () => {
   const navigate = useNavigate();
-  const { login, loading, isSignedIn } = useAuth();
+  const { login, isSignedIn } = useAuth();
 
   useEffect(() => {
     if (isSignedIn) {

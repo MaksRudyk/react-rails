@@ -1,13 +1,4 @@
-class PodcastSerializer
-  include JSONAPI::Serializer
-
+class PodcastSerializer < ActiveModel::Serializer
   attributes :id, :title, :description
-
-  attribute :user do |podcast|
-    {
-      id: podcast.user.id,
-      name: podcast.user.name,
-      email: podcast.user.email
-    }
-  end
+  belongs_to :user, serializer: UserSerializer
 end

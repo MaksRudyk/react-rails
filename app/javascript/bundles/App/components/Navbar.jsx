@@ -71,7 +71,7 @@ export const Navbar = () => {
               <div className="navbar-nav">
                 <div className="navbar-nav-links">
                   <NavLink to="/dashboard">Dashboard</NavLink>
-                  <NavLink to="/team">Team</NavLink>
+                  <NavLink to="/podcasts">Podcasts</NavLink>
                   <NavLink to="/projects">Projects</NavLink>
                   <NavLink to="/calendar">Calendar</NavLink>
                 </div>

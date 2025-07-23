@@ -18,6 +18,8 @@ import { Login } from "./pages/Login";
 import { Signup } from "./pages/Signup";
 import { PageNotFound } from "./PageNotFound";
 import { CreatePodcast } from "./pages/CreatePodcast";
+import { PodcastDetail } from "./pages/PodcastDetail";
+import { Podcasts } from "./pages/Podcasts";
 
 const App = ({ signedIn }) => {
   return (
@@ -35,6 +37,8 @@ const App = ({ signedIn }) => {
               <Route path="/projects" element={<Projects />} />
               <Route path="/calendar" element={<Calendar />} />
               <Route path="/podcasts/new" element={<CreatePodcast />} />
+              <Route path="/podcasts" element={<Podcasts />} />
+              <Route path="/podcasts/:id" element={<PodcastDetail />} />
               <Route path="*" element={<PageNotFound />} />
             </Routes>
           </div>
