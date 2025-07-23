@@ -53,14 +53,10 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
-      - name: Generate secrets
-        run: |
-          echo "DEVISE_JWT_SECRET_KEY=$(bin/rails secret)" >> $GITHUB_ENV
-
       - name: Set up database
         env:
           RAILS_ENV: test
-          DEVISE_JWT_SECRET_KEY: ${{ env.DEVISE_JWT_SECRET_KEY }}
+          DEVISE_JWT_SECRET_KEY: "test_secret_key_for_ci_only_not_secure"
         run: |
           bin/rails db:create
           bin/rails db:schema:load
@@ -68,7 +64,7 @@ jobs:
       - name: Run RSpec tests
         env:
           RAILS_ENV: test
-          DEVISE_JWT_SECRET_KEY: ${{ env.DEVISE_JWT_SECRET_KEY }}
+          DEVISE_JWT_SECRET_KEY: "test_secret_key_for_ci_only_not_secure"
           # REDIS_URL: redis://localhost:6379/0
         run: bundle exec rspec --format documentation
 
