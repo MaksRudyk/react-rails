@@ -66,6 +66,7 @@ jobs:
         env:
           RAILS_ENV: test
           NODE_ENV: test
+          DEVISE_JWT_SECRET_KEY: "test_secret_key_for_ci_only_not_secure"
         run: bin/rails assets:precompile
 
       - name: Set up database
