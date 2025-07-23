@@ -55,7 +55,7 @@ jobs:
 
       - name: Generate secrets
         run: |
-          echo "DEVISE_JWT_SECRET_KEY=$(bundle exec rake secret)" >> $GITHUB_ENV
+          echo "DEVISE_JWT_SECRET_KEY=$(bin/rails secret)" >> $GITHUB_ENV
 
       - name: Set up database
         env:
