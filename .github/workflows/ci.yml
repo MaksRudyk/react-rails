@@ -53,9 +53,14 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      - name: Generate secrets
+        run: |
+          echo "DEVISE_JWT_SECRET_KEY=$(bundle exec rake secret)" >> $GITHUB_ENV
+
       - name: Set up database
         env:
           RAILS_ENV: test
+          DEVISE_JWT_SECRET_KEY: ${{ env.DEVISE_JWT_SECRET_KEY }}
         run: |
           bin/rails db:create
           bin/rails db:schema:load
@@ -63,6 +68,7 @@ jobs:
       - name: Run RSpec tests
         env:
           RAILS_ENV: test
+          DEVISE_JWT_SECRET_KEY: ${{ env.DEVISE_JWT_SECRET_KEY }}
           # REDIS_URL: redis://localhost:6379/0
         run: bundle exec rspec --format documentation
 
@@ -104,8 +110,4 @@ jobs:
 
       - name: Run JavaScript tests
         run: npm test
-        continue-on-error: true
-
-      - name: Build JavaScript assets
-        run: npm run build
         continue-on-error: true
