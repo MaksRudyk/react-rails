@@ -96,12 +96,10 @@ export const PodcastForm = () => {
                       form.setFieldValue("audio_file", file || null);
                     }}
                   />
-                  <small className="content-text">
-                    Upload an audio file for your podcast (Max 100MB)
-                  </small>
                 </div>
               )}
             </Field>
+            <ErrorMessage name="audio_file" component="div" />
           </div>
           <Button
             className="submit-button"

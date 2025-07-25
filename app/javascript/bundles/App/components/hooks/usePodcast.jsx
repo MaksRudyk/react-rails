@@ -81,8 +81,6 @@ export const usePodcast = () => {
 
       return { success: true, data: response.data };
     } catch (error) {
-      console.error("Error fetching podcasts:", error);
-
       setError(
         error.response?.data?.message ||
           error.message ||

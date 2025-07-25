@@ -2,7 +2,11 @@ import React, { useState } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "./contexts/AuthContext";
 import Dropdown from "./ui/dropdown";
-import { UserIcon, Cog8ToothIcon, ArrowLeftEndOnRectangleIcon } from "@heroicons/react/24/outline";
+import {
+  UserIcon,
+  Cog8ToothIcon,
+  ArrowLeftEndOnRectangleIcon,
+} from "@heroicons/react/24/outline";
 
 export const Navbar = () => {
   const navigate = useNavigate();
@@ -21,37 +25,33 @@ export const Navbar = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const handleOutsideClick = (event) => {
-    if (!event.target.closest(".navbar-container")) {
-      setIsMobileMenuOpen(false);
-    }
-  };
-
-  const userDropdownItems = isSignedIn
-    ? [
-        { label: "Profile", onClick: () => navigate("/profile"), icon: <UserIcon /> },
-        { label: "Settings", onClick: () => navigate("/settings"), icon: <Cog8ToothIcon /> },
-        {
-          label: loading ? "Logging out..." : "Logout",
-          onClick: handleLogout, icon: <ArrowLeftEndOnRectangleIcon />
-        },
-      ]
-    : [
-        { label: "Login", onClick: () => navigate("/login") },
-        { label: "Signup", onClick: () => navigate("/signup") },
-      ];
+  const userDropdownItems = [
+    {
+      label: "Profile",
+      onClick: () => navigate("/profile"),
+      icon: <UserIcon />,
+    },
+    {
+      label: "Settings",
+      onClick: () => navigate("/settings"),
+      icon: <Cog8ToothIcon />,
+    },
+    {
+      label: loading ? "Logging out..." : "Logout",
+      onClick: handleLogout,
+      icon: <ArrowLeftEndOnRectangleIcon />,
+    },
+  ];
 
   return (
     <>
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-10" onClick={handleOutsideClick} />
-      )}
       <nav className="navbar-container" id="navbar">
         <div className="navbar-inner">
           <div className="navbar-content">
             <div className="mobile-menu-container">
               <button
                 type="button"
+                id={"mobile-menu-button"}
                 className="mobile-menu-button"
                 aria-controls="mobile-menu"
                 aria-expanded="false"
@@ -70,10 +70,7 @@ export const Navbar = () => {
               </div>
               <div className="navbar-nav">
                 <div className="navbar-nav-links">
-                  <NavLink to="/dashboard">Dashboard</NavLink>
                   <NavLink to="/podcasts">Podcasts</NavLink>
-                  <NavLink to="/projects">Projects</NavLink>
-                  <NavLink to="/calendar">Calendar</NavLink>
                 </div>
               </div>
             </div>
@@ -101,24 +98,13 @@ export const Navbar = () => {
           </div>
         </div>
 
-        {(isMobileMenuOpen) && (
+        {isMobileMenuOpen && (
           <div
-            className={`mobile-menu ${
-              isMobileMenuOpen ? "open" : "closed"
-            }`}
+            className="mobile-menu open"
             id="mobile-menu">
             <div className="mobile-menu-content">
-              <NavLink to="/dashboard" onClick={handleNavLinkClick}>
-                Dashboard
-              </NavLink>
-              <NavLink to="/team" onClick={handleNavLinkClick}>
-                Team
-              </NavLink>
-              <NavLink to="/projects" onClick={handleNavLinkClick}>
-                Projects
-              </NavLink>
-              <NavLink to="/calendar" onClick={handleNavLinkClick}>
-                Calendar
+              <NavLink to="/podcasts" onClick={handleNavLinkClick}>
+                Podcasts
               </NavLink>
             </div>
           </div>

@@ -27,8 +27,6 @@ export const AuthProvider = ({ children, initialSignedIn = false }) => {
       setIsSignedIn(response.data.authenticated);
       setUser(response.data.user);
     } catch (error) {
-      console.error("Auth check failed:", error);
-
       setIsSignedIn(false);
       setUser(null);
     } finally {

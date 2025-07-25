@@ -1,21 +1,11 @@
 import React from "react";
 import PropTypes from "prop-types";
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
-import { ThemeProvider, Typography } from "@material-tailwind/react";
-import { AuthProvider, useAuth } from "./contexts/AuthContext";
-import { AudioProvider, useAudio } from "./contexts/AudioContext";
-import AudioPlayer, { RHAP_UI } from "react-h5-audio-player";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { ThemeProvider } from "@material-tailwind/react";
+import { AuthProvider } from "./contexts/AuthContext";
+import { AudioProvider } from "./contexts/AudioContext";
 import { Hero } from "./pages/Hero";
 import { Navbar } from "./Navbar";
-import { Dashboard } from "./pages/Dashboard";
-import { Team } from "./pages/Team";
-import { Projects } from "./pages/Projects";
-import { Calendar } from "./pages/Calendar";
 import { Login } from "./pages/Login";
 import { Signup } from "./pages/Signup";
 import { PageNotFound } from "./PageNotFound";
@@ -36,10 +26,6 @@ const App = ({ signedIn }) => {
                 <Route path="/" element={<Hero />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/team" element={<Team />} />
-                <Route path="/projects" element={<Projects />} />
-                <Route path="/calendar" element={<Calendar />} />
                 <Route path="/podcasts/new" element={<CreatePodcast />} />
                 <Route path="/podcasts" element={<Podcasts />} />
                 <Route path="/podcasts/:id" element={<PodcastDetail />} />

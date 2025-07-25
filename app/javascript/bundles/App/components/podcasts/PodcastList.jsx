@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { usePodcast } from "../hooks/usePodcast";
 import {
   Spinner,
@@ -6,17 +6,12 @@ import {
   Card,
   CardBody,
   Typography,
-  Button,
-  Dialog,
-  DialogHeader,
-  DialogBody,
-  DialogFooter,
 } from "@material-tailwind/react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { PodcastItem } from "./PodcastItem";
 import { Link } from "react-router-dom";
 
-export const PodcastList = ({ onEdit, onDelete, showCreateButton = true }) => {
+export const PodcastList = ({ showCreateButton = true }) => {
   const { podcasts, loading, error, fetchPodcasts } = usePodcast();
 
   useEffect(() => {
