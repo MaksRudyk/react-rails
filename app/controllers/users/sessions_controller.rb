@@ -16,7 +16,7 @@ class Users::SessionsController < Devise::SessionsController
       response.set_cookie(:jwt_token, {
         value: token,
         httponly: true,
-        secure: false,
+        secure: Rails.env.production?,
         samesite: :lax,
         path: "/",
         expires: 24.hours.from_now
@@ -53,13 +53,13 @@ class Users::SessionsController < Devise::SessionsController
 
     if token.present?
       begin
-        jwt_payload = JWT.decode(token, Rails.application.secret_key_base).first
+        jwt_payload = JWT.decode(token, Rails.application.secret_key_base, true, { algorithm: "HS256" }).first
         User.find(jwt_payload["user_id"])
 
         response.set_cookie(:jwt_token, {
           value: "",
           httponly: true,
-          secure: false,
+          secure: Rails.env.production?,
           samesite: :lax,
           path: "/",
           expires: 1.day.ago

@@ -16,7 +16,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
       response.set_cookie(:jwt_token, {
         value: token,
         httponly: true,
-        secure: false,
+        secure: Rails.env.production?,
         samesite: :lax,
         path: "/",
         expires: 24.hours.from_now
