@@ -10,7 +10,7 @@
 # Many of these configuration options can be set straight in your model.
 Devise.setup do |config|
   config.jwt do |jwt|
-    jwt.secret = ENV["DEVISE_JWT_SECRET_KEY"] || Rails.application.credentials.devise_jwt_secret_key!
+    jwt.secret = ENV["DEVISE_JWT_SECRET_KEY"] || Rails.application.credentials.devise_jwt_secret_key || "dummy_key_for_precompilation"
     jwt.dispatch_requests = [
       [ "POST", %r{^/login$} ]
     ]
@@ -18,7 +18,8 @@ Devise.setup do |config|
       [ "DELETE", %r{^/logout$} ]
     ]
     jwt.expiration_time = 30.minutes.to_i
-end
+  end
+
   # The secret key used by Devise. Devise uses this key to generate
   # random tokens. Changing this key will render invalid all existing
   # confirmation, reset password and unlock tokens in the database.
