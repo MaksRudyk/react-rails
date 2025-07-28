@@ -2,7 +2,7 @@
 service: react_rails
 
 # Name of the container image.
-image: your-user/react_rails
+image: oasisdot/react_rails
 
 # Deploy to these servers.
 servers:

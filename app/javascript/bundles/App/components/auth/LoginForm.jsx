@@ -40,7 +40,7 @@ export const LoginForm = () => {
     const result = await login(values.email, values.password);
 
     if (result.success) {
-      navigate("/dashboard");
+      navigate("/");
     } else {
       setStatus(result.error);
     }

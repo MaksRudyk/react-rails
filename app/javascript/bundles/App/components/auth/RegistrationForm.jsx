@@ -46,7 +46,7 @@ export const RegistrationForm = ({ minimumPasswordLength = 6 }) => {
     const result = await signup(values.name, values.email, values.password);
 
     if (result.success) {
-      navigate("/dashboard");
+      navigate("/");
     } else {
       setStatus(result.error);
     }
@@ -61,14 +61,12 @@ export const RegistrationForm = ({ minimumPasswordLength = 6 }) => {
         initialValues={initialValues}
         validationSchema={validationSchema}
         onSubmit={handleSubmit}>
-        {({ errors, isSubmitting }) => (
+        {({ isSubmitting, status }) => (
           <Form className="auth-form">
-            {errors.length > 0 && (
+            {status && (
               <div className="auth-errors">
                 <ul>
-                  {errors.map((error, index) => (
-                    <li key={index}>{error}</li>
-                  ))}
+                  <li>{status}</li>
                 </ul>
               </div>
             )}

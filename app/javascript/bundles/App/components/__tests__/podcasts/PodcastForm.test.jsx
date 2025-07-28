@@ -182,4 +182,43 @@ describe("PodcastForm Component", () => {
       ).not.toBeInTheDocument();
     });
   });
+
+  describe("form submission", () => {
+    it("gets error from backend", async () => {
+      const errorResponse = {
+        response: {
+          data: { message: "Failed to create podcast" },
+        },
+        message: "Failed to create podcast",
+      };
+
+      mockAxios.post.mockRejectedValue(errorResponse);
+
+      await renderWithProviders(<PodcastForm />);
+
+      const titleInput = screen.getByPlaceholderText("Enter podcast title");
+      const descriptionInput = screen.getByPlaceholderText(
+        "Enter podcast description"
+      );
+      const fileInput = screen.getByLabelText("Audio File (Required)");
+      const submitButton = screen.getByRole("button", {
+        name: /create podcast/i,
+      });
+
+      const validFile = new File(["content"], "audio.mp3", {
+        type: "audio/mp3",
+      });
+
+      await act(async () => {
+        fireEvent.change(titleInput, { target: { value: "Valid Title" } });
+        fireEvent.change(descriptionInput, {
+          target: { value: "Valid description with more than 10 characters." },
+        });
+        fireEvent.change(fileInput, { target: { files: [validFile] } });
+        fireEvent.click(submitButton);
+      });
+
+      expect(screen.getByText("Failed to create podcast")).toBeInTheDocument();
+    });
+  });
 });
