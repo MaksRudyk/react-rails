@@ -5,6 +5,8 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { useAuth } from "../contexts/AuthContext";
 import { Button } from "@material-tailwind/react";
+import { useDispatch } from "react-redux";
+import { addNotification } from "../../store/slices/uiSlice";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -18,6 +20,7 @@ const validationSchema = Yup.object({
 export const LoginForm = () => {
   const navigate = useNavigate();
   const { login, isSignedIn } = useAuth();
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if (isSignedIn) {
@@ -41,6 +44,13 @@ export const LoginForm = () => {
 
     if (result.success) {
       navigate("/");
+      dispatch(
+        addNotification({
+          message: "Login successful!",
+          type: "success",
+          duration: 3000,
+        })
+      );
     } else {
       setStatus(result.error);
     }

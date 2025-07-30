@@ -3,6 +3,8 @@ import { AuthProvider } from "../../contexts/AuthContext";
 import { BrowserRouter } from "react-router-dom";
 import { render, act } from "@testing-library/react";
 import { AudioProvider } from "../../contexts/AudioContext";
+import { Provider } from "react-redux";
+import store from "../../../store";
 
 export const renderWithProviders = async (
   children,
@@ -13,11 +15,11 @@ export const renderWithProviders = async (
   await act(async () => {
     renderResult = render(
       <BrowserRouter>
-        <AuthProvider initialSignedIn={initialSignedIn}>
-          <AudioProvider>
-            {children}
-          </AudioProvider>
-        </AuthProvider>
+        <Provider store={store}>
+          <AuthProvider initialSignedIn={initialSignedIn}>
+            <AudioProvider>{children}</AudioProvider>
+          </AuthProvider>
+        </Provider>
       </BrowserRouter>
     );
   });

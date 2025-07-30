@@ -49,15 +49,11 @@ export const AuthProvider = ({ children, initialSignedIn = false }) => {
         }
       );
 
-      console.log("Login response:", response);
-
       setIsSignedIn(true);
       setUser(response.data.status.data.user);
 
       return { success: true };
     } catch (error) {
-      console.error("Login failed:", error);
-
       const errorMessage =
         error.response?.data?.status?.message || "Login failed";
 
@@ -82,8 +78,6 @@ export const AuthProvider = ({ children, initialSignedIn = false }) => {
 
       return { success: true };
     } catch (error) {
-      console.error("Logout failed:", error);
-
       setIsSignedIn(false);
       setUser(null);
 
@@ -113,8 +107,6 @@ export const AuthProvider = ({ children, initialSignedIn = false }) => {
 
       return { success: true };
     } catch (error) {
-      console.error("Signup failed:", error);
-
       const errorMessage =
         error.response?.data?.status?.message || "Signup failed";
 

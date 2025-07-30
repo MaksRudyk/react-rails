@@ -6,6 +6,6 @@ describe("Hero Component", () => {
   it("renders correctly", async () => {
     await renderWithProviders(<Hero />);
 
-    expect(screen.getByText("Oasis-dot")).toBeInTheDocument();
+    expect(screen.getByText("Oasis")).toBeInTheDocument();
   });
 });

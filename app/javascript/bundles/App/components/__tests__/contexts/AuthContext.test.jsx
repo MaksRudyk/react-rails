@@ -2,6 +2,8 @@ import { renderHook, act, waitFor } from "@testing-library/react";
 import { AuthProvider, useAuth } from "../../contexts/AuthContext";
 import axios from "axios";
 
+// Mock axios
+jest.mock("axios");
 const mockAxios = axios;
 
 const createWrapper = (initialSignedIn = false) => {
@@ -11,6 +13,13 @@ const createWrapper = (initialSignedIn = false) => {
 };
 
 describe("AuthContext", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockAxios.get.mockResolvedValue({
+      data: { authenticated: false, user: null },
+    });
+  });
+
   describe("useAuth hook", () => {
     it("throws error when used outside AuthProvider", () => {
       expect(() => {
@@ -18,9 +27,21 @@ describe("AuthContext", () => {
       }).toThrow("useAuth must be used within an AuthProvider");
     });
 
-    it("returns context when used within AuthProvider", () => {
+    it("returns context when used within AuthProvider", async () => {
+      mockAxios.get.mockResolvedValue({
+        data: { authenticated: false, user: null },
+      });
+
       const wrapper = createWrapper();
-      const { result } = renderHook(() => useAuth(), { wrapper });
+      let result;
+
+      await act(async () => {
+        ({ result } = renderHook(() => useAuth(), { wrapper }));
+      });
+
+      await waitFor(() => {
+        expect(result.current.loading).toBe(false);
+      });
 
       expect(result.current).toHaveProperty("isSignedIn");
       expect(result.current).toHaveProperty("user");
@@ -40,7 +61,11 @@ describe("AuthContext", () => {
         });
 
         const wrapper = createWrapper(false);
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -61,7 +86,11 @@ describe("AuthContext", () => {
         });
 
         const wrapper = createWrapper(true);
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -84,7 +113,11 @@ describe("AuthContext", () => {
         });
 
         const wrapper = createWrapper();
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -101,7 +134,11 @@ describe("AuthContext", () => {
         mockAxios.get.mockRejectedValue(new Error("Network error"));
 
         const wrapper = createWrapper();
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -133,7 +170,11 @@ describe("AuthContext", () => {
         });
 
         const wrapper = createWrapper();
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -172,7 +213,11 @@ describe("AuthContext", () => {
         mockAxios.post.mockRejectedValue(errorResponse);
 
         const wrapper = createWrapper();
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -199,7 +244,11 @@ describe("AuthContext", () => {
         mockAxios.post.mockRejectedValue(new Error("Network error"));
 
         const wrapper = createWrapper();
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -232,7 +281,11 @@ describe("AuthContext", () => {
         mockAxios.delete.mockResolvedValue({});
 
         const wrapper = createWrapper(true);
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -259,7 +312,11 @@ describe("AuthContext", () => {
         mockAxios.delete.mockRejectedValue(new Error("Network error"));
 
         const wrapper = createWrapper(true);
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -274,7 +331,7 @@ describe("AuthContext", () => {
           success: false,
           error: "Logout failed",
         });
-        // Even on error, user should be logged out locally
+
         expect(result.current.isSignedIn).toBe(false);
         expect(result.current.user).toBeNull();
       });
@@ -299,7 +356,11 @@ describe("AuthContext", () => {
         });
 
         const wrapper = createWrapper();
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -345,7 +406,11 @@ describe("AuthContext", () => {
         mockAxios.post.mockRejectedValue(errorResponse);
 
         const wrapper = createWrapper();
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);
@@ -386,7 +451,11 @@ describe("AuthContext", () => {
         );
 
         const wrapper = createWrapper();
-        const { result } = renderHook(() => useAuth(), { wrapper });
+        let result;
+
+        await act(async () => {
+          ({ result } = renderHook(() => useAuth(), { wrapper }));
+        });
 
         await waitFor(() => {
           expect(result.current.loading).toBe(false);

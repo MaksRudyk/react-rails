@@ -98,10 +98,6 @@ describe("AudioContext", () => {
       });
 
       it("handles invalid JSON in localStorage", () => {
-        const consoleSpy = jest
-          .spyOn(console, "error")
-          .mockImplementation(() => {});
-
         localStorageMock.getItem.mockImplementation((key) => {
           if (key === "currentPodcastAudio") return null;
           if (key === "currentPodcast") return "invalid-json";
@@ -113,10 +109,6 @@ describe("AudioContext", () => {
 
         expect(result.current.currentAudio).toBeNull();
         expect(result.current.currentPodcast).toBeNull();
-        expect(consoleSpy).toHaveBeenCalledWith(
-          "Error parsing stored podcast:",
-          expect.any(Error)
-        );
       });
     });
 

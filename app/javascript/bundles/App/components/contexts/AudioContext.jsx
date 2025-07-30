@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 const AudioContext = createContext();
 
@@ -30,7 +30,7 @@ export const AudioProvider = ({ children }) => {
     localStorage.removeItem("currentPodcast");
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     const storedAudio = localStorage.getItem("currentPodcastAudio");
     const storedPodcast = localStorage.getItem("currentPodcast");
 
@@ -41,9 +41,7 @@ export const AudioProvider = ({ children }) => {
     if (storedPodcast) {
       try {
         setCurrentPodcast(JSON.parse(storedPodcast));
-      } catch (error) {
-        console.error("Error parsing stored podcast:", error);
-      }
+      } catch (error) {}
     }
   }, []);
 

@@ -7,17 +7,27 @@ import {
   Cog8ToothIcon,
   ArrowLeftEndOnRectangleIcon,
 } from "@heroicons/react/24/outline";
+import { useDispatch } from "react-redux";
+import { addNotification } from "../store/slices/uiSlice";
 
 export const Navbar = () => {
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { isSignedIn, logout, loading } = useAuth();
+  const dispatch = useDispatch();
 
   const handleLogout = async () => {
     const result = await logout();
 
     if (result.success) {
       navigate("/login");
+      dispatch(
+        addNotification({
+          message: "Logout successful!",
+          type: "success",
+          duration: 3000,
+        })
+      );
     }
   };
 

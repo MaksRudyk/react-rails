@@ -21,8 +21,6 @@ export const usePodcast = () => {
 
       setPodcast(response.data);
     } catch (error) {
-      console.error("Error fetching podcast:", error);
-
       setError(
         error.response?.data?.message ||
           error.message ||
@@ -56,8 +54,6 @@ export const usePodcast = () => {
 
       return { success: true, data: response.data };
     } catch (error) {
-      console.error("Error creating podcast:", error);
-
       setError(
         error.response?.data?.message ||
           error.message ||
