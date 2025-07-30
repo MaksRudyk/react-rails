@@ -1,4 +1,5 @@
 import React from "react";
+import { ReduxControls } from "../ui/ReduxControls";
 
 export const Hero = () => {
   return (
@@ -10,6 +11,7 @@ export const Hero = () => {
         at quod quia. Consequuntur voluptatibus distinctio tempora porro,
         exercitationem odio tenetur ex nemo?
       </p>
+      <ReduxControls />
     </>
   );
 };
