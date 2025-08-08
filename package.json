@@ -19,6 +19,7 @@
     "defaults"
   ],
   "dependencies": {
+    "@apollo/client": "^3.13.9",
     "@babel/core": "^7.28.0",
     "@babel/plugin-transform-runtime": "^7.28.0",
     "@babel/runtime": "^7.27.6",
@@ -39,6 +40,7 @@
     "css-loader": "^7.1.2",
     "css-minimizer-webpack-plugin": "^7.0.2",
     "formik": "^2.4.6",
+    "graphql": "^16.11.0",
     "lucide-react": "^0.525.0",
     "mini-css-extract-plugin": "^2.9.2",
     "motion": "^12.23.5",

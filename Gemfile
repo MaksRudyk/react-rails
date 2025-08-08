@@ -78,3 +78,6 @@ gem "shoulda-matchers", "~> 6.0"
 gem "faker", "~> 3.5"
 
 gem "simplecov", "~> 0.22.0"
+
+gem "graphql", "~> 2.5"
+gem "graphiql-rails", group: :development

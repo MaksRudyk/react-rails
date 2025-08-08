@@ -17,6 +17,8 @@ import { Podcasts } from "./pages/Podcasts";
 import { AudioPlayerComponent } from "./AudioPlayerComponent";
 import { AlertDismissible } from "./ui/AlertDismissible";
 import { selectNotifications } from "../store/slices/uiSlice";
+import { ApolloClient, InMemoryCache, ApolloProvider } from "@apollo/client";
+import { GraphqlPodcasts } from "./pages/GraphqlPodcasts";
 
 const AppContent = () => {
   const notifications = useSelector(selectNotifications);
@@ -41,6 +43,7 @@ const AppContent = () => {
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/podcasts/new" element={<CreatePodcast />} />
+            <Route path="/graphql-podcasts" element={<GraphqlPodcasts />} />
             <Route path="/podcasts" element={<Podcasts />} />
             <Route path="/podcasts/:id" element={<PodcastDetail />} />
             <Route path="*" element={<PageNotFound />} />
@@ -52,15 +55,22 @@ const AppContent = () => {
   );
 };
 
+const client = new ApolloClient({
+  uri: "http://localhost:3000/graphql",
+  cache: new InMemoryCache(), 
+});
+
 const App = ({ signedIn }) => {
   return (
-    <Provider store={store}>
-      <AuthProvider initialSignedIn={signedIn}>
-        <AudioProvider>
-          <AppContent />
-        </AudioProvider>
-      </AuthProvider>
-    </Provider>
+    <ApolloProvider client={client}>
+      <Provider store={store}>
+        <AuthProvider initialSignedIn={signedIn}>
+          <AudioProvider>
+            <AppContent />
+          </AudioProvider>
+        </AuthProvider>
+      </Provider>
+    </ApolloProvider>
   );
 };
 
