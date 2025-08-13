@@ -12,13 +12,15 @@ import { Login } from "./pages/Login";
 import { Signup } from "./pages/Signup";
 import { PageNotFound } from "./PageNotFound";
 import { CreatePodcast } from "./pages/CreatePodcast";
+import { CreateGraphQLPodcast } from "./pages/CreateGraphQLPodcast";
 import { PodcastDetail } from "./pages/PodcastDetail";
 import { Podcasts } from "./pages/Podcasts";
 import { AudioPlayerComponent } from "./AudioPlayerComponent";
 import { AlertDismissible } from "./ui/AlertDismissible";
 import { selectNotifications } from "../store/slices/uiSlice";
 import { ApolloClient, InMemoryCache, ApolloProvider } from "@apollo/client";
-import { GraphqlPodcasts } from "./pages/GraphqlPodcasts";
+import createUploadLink from "apollo-upload-client/createUploadLink.mjs";
+import { GraphqlPodcastDetail } from "./pages/GraphqlPodcastDetail";
 
 const AppContent = () => {
   const notifications = useSelector(selectNotifications);
@@ -43,7 +45,14 @@ const AppContent = () => {
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/podcasts/new" element={<CreatePodcast />} />
-            <Route path="/graphql-podcasts" element={<GraphqlPodcasts />} />
+            <Route
+              path="/podcasts/new-graphql"
+              element={<CreateGraphQLPodcast />}
+            />
+            <Route
+              path="/graphql-podcasts/:id"
+              element={<GraphqlPodcastDetail />}
+            />
             <Route path="/podcasts" element={<Podcasts />} />
             <Route path="/podcasts/:id" element={<PodcastDetail />} />
             <Route path="*" element={<PageNotFound />} />
@@ -56,8 +65,13 @@ const AppContent = () => {
 };
 
 const client = new ApolloClient({
-  uri: "http://localhost:3000/graphql",
-  cache: new InMemoryCache(), 
+  link: createUploadLink({
+    uri: "http://localhost:3000/graphql",
+    headers: {
+      "Apollo-Require-Preflight": "true",
+    },
+  }),
+  cache: new InMemoryCache(),
 });
 
 const App = ({ signedIn }) => {
