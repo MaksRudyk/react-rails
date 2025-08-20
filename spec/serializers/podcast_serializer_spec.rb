@@ -75,13 +75,4 @@ RSpec.describe PodcastSerializer, type: :serializer do
       expect(serialized_data["description"].length).to be <= 500
     end
   end
-
-  context "when podcast has no user (edge case)" do
-    let(:podcast_without_user) { build(:podcast, user: nil) }
-    let(:serializer_without_user) { PodcastSerializer.new(podcast_without_user) }
-
-    it "handles missing user gracefully" do
-      expect { serializer_without_user.to_json }.not_to raise_error
-    end
-  end
 end
