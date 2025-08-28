@@ -60,7 +60,7 @@ end
 
 gem "shakapacker", "= 8.3"
 
-gem "react_on_rails", "= 14.2"
+gem "react_on_rails", "15.0.0"
 gem "rack-cors"
 
 gem "devise", "~> 4.9"
