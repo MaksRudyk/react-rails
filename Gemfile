@@ -71,7 +71,7 @@ gem "pry-remote", "~> 0.1.8"
 gem "pry", "~> 0.15.2"
 
 gem "active_model_serializers", "~> 0.10.15"
-gem "rspec-rails", "~> 8.0.0"
+gem "rspec-rails", "~> 8.0.2"
 
 gem "factory_bot_rails"
 gem "shoulda-matchers", "~> 6.0"
